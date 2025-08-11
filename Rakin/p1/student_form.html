@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Profile</title>
+  <script>
+    function validateForm() {
+      const form = document.forms["studentForm"];
+
+      // Basic empty check for all required fields
+      const fields = ['name', 'roll', 'email', 'phone', 'dob', 'address', 'department', 'gender'];
+      for (let field of fields) {
+        if (form[field].value.trim() === "") {
+          alert(field + " is required.");
+          return false;
+        }
+      }
+
+      // Roll: must be a number
+      const roll = form["roll"].value.trim();
+      if (isNaN(roll)) {
+        alert("Roll must be a number.");
+        return false;
+      }
+
+      // Email: basic pattern check
+      const email = form["email"].value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        alert("Invalid email format.");
+        return false;
+      }
+
+      // Phone: digits only, 10 to 15 characters
+      const phone = form["phone"].value.trim();
+      const phonePattern = /^[0-9]{10,15}$/;
+      if (!phonePattern.test(phone)) {
+        alert("Phone must be numbers and it should be 10 to 15 digits.");
+        return false;
+      }
+
+      return true;
+    }
+  </script>
+</head>
+<body>
+  <h2>Student Profile Form</h2>
+  <form name="studentForm" action="student_profile.php" method="POST" onsubmit="return validateForm()">
+    Name: <input type="text" name="name"><br><br>
+    Roll: <input type="number" name="roll"><br><br>
+    Email: <input type="email" name="email"><br><br>
+    Phone: <input type="number" name="phone"><br><br>
+    Date of Birth: <input type="date" name="dob"><br><br>
+    Address: <input type="text" name="address"><br><br>
+    Department: <input type="text" name="department"><br><br>
+    Gender: 
+    <select name="gender">
+      <option value="">--Select--</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+    </select><br><br>
+    <input type="submit" value="Submit">
+  </form>
+</body>
+</html>
